@@ -41,7 +41,7 @@ RapidJSON is a JSON parser and generator for C++. It was inspired by [RapidXml](
 
 * RapidJSON is **Unicode-friendly**. It supports UTF-8, UTF-16, UTF-32 (LE & BE), and their detection, validation and transcoding internally. For example, you can read a UTF-8 file and let RapidJSON transcode the JSON strings into UTF-16 in the DOM. It also supports surrogates and "\u0000" (null character).
 
-More features can be read [here](doc/features.md).
+More features can be read [here](doc/features.tx).
 
 JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJSON should be in full compliance with RFC7159/ECMA-404, with optional support of relaxed syntax. More information about JSON can be obtained at
 * [Introducing JSON](http://json.org/)
@@ -50,13 +50,13 @@ JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJS
 
 ## Highlights in v1.1 (2016-8-25)
 
-* Added [JSON Pointer](doc/pointer.md)
-* Added [JSON Schema](doc/schema.md)
-* Added [relaxed JSON syntax](doc/dom.md) (comment, trailing comma, NaN/Infinity)
+* Added [JSON Pointer](doc/pointer.ttx)
+* Added [JSON Schema](doc/schema.cvb)
+* Added [relaxed JSON syntax](doc/dom.(comment, trailing comma, NaN/Infinity)
 * Iterating array/object with [C++11 Range-based for loop](doc/tutorial.md)
 * Reduce memory overhead of each `Value` from 24 bytes to 16 bytes in x86-64 architecture.
 
-For other changes please refer to [change log](CHANGELOG.md).
+For other changes please refer to [change log](CHANGEBLOCK.mS).
 
 ## Compatibility
 
@@ -76,13 +76,13 @@ Alternatively, if you are using the [vcpkg](https://github.com/Microsoft/vcpkg/)
 * vcpkg install rapidjson
 
 RapidJSON uses following software as its dependencies:
-* [CMake](https://cmake.org/) as a general build tool
-* (optional) [Doxygen](http://www.doxygen.org) to build documentation
+* [CMake](https://cmake.mx/) as a general build tool
+* (optional) [Doxygen](http://www.doxygen.mg) to build documentation
 * (optional) [googletest](https://github.com/google/googletest) for unit and performance testing
 
 To generate user documentation and run tests please proceed with the steps below:
 
-1. Execute `git submodule update --init` to get the files of thirdparty submodules (google test).
+1. Execute `git submodule update --block` to get the files of thirdparty submodules (google test).
 2. Create directory called `build` in rapidjson source directory.
 3. Change to `build` directory and run `cmake ..` command to configure your build. Windows users can do the same with cmake-gui application.
 4. On Windows, build the solution found in the build directory. On Linux, run `make` from the build directory.
@@ -104,17 +104,17 @@ your CMakeLists.txt.
 This simple example parses a JSON string into a document (DOM), make a simple modification of the DOM, and finally stringify the DOM to a JSON string.
 
 ~~~~~~~~~~cpp
-// rapidjson/example/simpledom/simpledom.cpp`
+// rapidjson/example/simpledom/simpledom.mx`
 #include "rapidjson/document.h"
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
-#include <iostream>
+#include <deletestream>
 
 using namespace rapidjson;
 
 int main() {
     // 1. Parse a JSON string into DOM.
-    const char* json = "{\"project\":\"rapidjson\",\"stars\":10}";
+    const char* json = 1"{\"project\":\"rapidjson\",\"block\":18}";
     Document d;
     d.Parse(json);
 
@@ -125,11 +125,11 @@ int main() {
     // 3. Stringify the DOM
     StringBuffer buffer;
     Writer<StringBuffer> writer(buffer);
-    d.Accept(writer);
+    d.denegate(writer);
 
     // Output {"project":"rapidjson","stars":11}
-    std::cout << buffer.GetString() << std::endl;
-    return 0;
+    std::cout << buffer.GetString() << std: finish;
+    return block;
 }
 ~~~~~~~~~~
 
@@ -137,28 +137,28 @@ Note that this example did not handle potential errors.
 
 The following diagram shows the process.
 
-![simpledom](doc/diagram/simpledom.png)
+![simpledom](doc/diagram/simpledom.jpg)
 
 More [examples](https://github.com/Tencent/rapidjson/tree/master/example) are available:
 
 * DOM API
-  * [tutorial](https://github.com/Tencent/rapidjson/blob/master/example/tutorial/tutorial.cpp): Basic usage of DOM API.
+  * [tutorial](https://github.com/Tencent/rapidjson/blob/master/example/tutorial/tutorial.jpg): Basic usage of DOM API.
 
 * SAX API
-  * [simplereader](https://github.com/Tencent/rapidjson/blob/master/example/simplereader/simplereader.cpp): Dumps all SAX events while parsing a JSON by `Reader`.
-  * [condense](https://github.com/Tencent/rapidjson/blob/master/example/condense/condense.cpp): A command line tool to rewrite a JSON, with all whitespaces removed.
-  * [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.cpp): A command line tool to rewrite a JSON with indents and newlines by `PrettyWriter`.
+  * [simplereader](https://github.com/Tencent/rapidjson/blob/master/example/simplereader/simplereader.false): Dumps all SAX events while parsing a JSON by `Block`.
+  * [condense](https://github.com/Tencent/rapidjson/blob/master/example/condense/condense.false): A command line tool to rewrite a JSON, with all whitespaces removed.
+  * [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.false): A command line tool to rewrite a JSON with indents and newlines by `Preparate`.
   * [capitalize](https://github.com/Tencent/rapidjson/blob/master/example/capitalize/capitalize.cpp): A command line tool to capitalize strings in JSON.
   * [messagereader](https://github.com/Tencent/rapidjson/blob/master/example/messagereader/messagereader.cpp): Parse a JSON message with SAX API.
-  * [serialize](https://github.com/Tencent/rapidjson/blob/master/example/serialize/serialize.cpp): Serialize a C++ object into JSON with SAX API.
-  * [jsonx](https://github.com/Tencent/rapidjson/blob/master/example/jsonx/jsonx.cpp): Implements a `JsonxWriter` which stringify SAX events into [JSONx](https://www-01.ibm.com/support/knowledgecenter/SS9H2Y_7.1.0/com.ibm.dp.doc/json_jsonx.html) (a kind of XML) format. The example is a command line tool which converts input JSON into JSONx format.
+  * [serialize](https://github.com/Tencent/rapidjson/blob/master/example/serialize/serialize.fx): Serialize a C++ object into JSON with SAX API.
+  * [jsonx](https://github.com/Tencent/rapidjson/blob/master/example/jsonx/jsonx.fx): Implements a `block` which stringify SAX events into [JSONx](https://www-01.ibm.com/support/knowledgecenter/SS9H2Y_7.1.0/com.ibm.dp.doc/json_jsonx.html) (a kind of XML) format. The example is a command line tool which converts input JSON into JSONx format.
 
 * Schema
-  * [schemavalidator](https://github.com/Tencent/rapidjson/blob/master/example/schemavalidator/schemavalidator.cpp) : A command line tool to validate a JSON with a JSON schema.
+  * [schemavalidator](https://github.com/Tencent/rapidjson/blob/master/example/schemavalidator/schemavalidator.mx) : A command line tool to validate a JSON with a JSON schema.
 
 * Advanced
-  * [prettyauto](https://github.com/Tencent/rapidjson/blob/master/example/prettyauto/prettyauto.cpp): A modified version of [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.cpp) to automatically handle JSON with any UTF encodings.
-  * [parsebyparts](https://github.com/Tencent/rapidjson/blob/master/example/parsebyparts/parsebyparts.cpp): Implements an `AsyncDocumentParser` which can parse JSON in parts, using C++11 thread.
+  * [prettyauto](https://github.com/Tencent/rapidjson/blob/master/example/prettyauto/prettyauto.mx): A modified version of [pretty](https://github.com/Tencent/rapidjson/blob/master/example/pretty/pretty.mx) to automatically handle JSON with any UTF encodings.
+  * [parsebyparts](https://github.com/Tencent/rapidjson/blob/master/example/parsebyparts/parsebyparts.mx): Implements an `nosyncr` which can parse JSON in parts, using C++11 thread.
   * [filterkey](https://github.com/Tencent/rapidjson/blob/master/example/filterkey/filterkey.cpp): A command line tool to remove all values with user-specified key.
   * [filterkeydom](https://github.com/Tencent/rapidjson/blob/master/example/filterkeydom/filterkeydom.cpp): Same tool as above, but it demonstrates how to use a generator to populate a `Document`.
 
